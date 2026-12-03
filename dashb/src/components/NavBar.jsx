@@ -39,7 +39,7 @@ function NavBar() {
     e.preventDefault();
     const text = query.trim();
     close();
-    navigate(text ? `/albums?search=${encodeURIComponent(text)}` : "/albums");
+    navigate(text ? `/tracks? q=${encodeURIComponent(text)}` : "/tracks");
   }
 
   const linkClass = ({ isActive }) => (isActive ? "side-link active" : "side-link");
@@ -94,6 +94,9 @@ function NavBar() {
         <div className="side-group">
           <NavLink to="/" end className={linkClass} onClick={close}>
             <HomeIcon /> Home
+            </NavLink>
+          <NavLink to="/tracks" className={linkClass} onClick={close}>
+          <SearchIcon /> Search
           </NavLink>
           <NavLink to="/dashboard" className={linkClass} onClick={close}>
             <DashboardIcon /> Dashboard
@@ -105,7 +108,9 @@ function NavBar() {
           <NavLink to="/albums" className={linkClass} onClick={close}>
             <AlbumIcon /> Albums
           </NavLink>
-          {/* Плейлист избранного виден только после входа */}
+          <NavLink to="/playlists" className={linkClass} onClick={close}>
+          <AlbumIcon /> Playlists
+          </NavLink>
           {user && (
             <NavLink to="/liked" className={linkClass} onClick={close}>
               <HeartIcon /> Liked songs

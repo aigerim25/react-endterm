@@ -25,7 +25,7 @@ export default function Login() {
 
   return (
     <section className="auth-page">
-      <h1>Вход</h1>
+      <h1>Login</h1>
 
       <AuthForm
         submitLabel="Log in"
@@ -35,7 +35,7 @@ export default function Login() {
         onChange={clearError}
       />
 
-      <div className="auth-divider">или</div>
+      <div className="auth-divider">or</div>
 
       <button type="button" className="google-btn" onClick={handleGoogle} disabled={pending}>
         Sign in with Google

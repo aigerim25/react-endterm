@@ -75,7 +75,7 @@ self.addEventListener('message', (event) => {
 
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('index.html'), {
-    denylist: [/^\/__\//],
+    denylist: [/^\/__\//, /^\/api\//],
   }),
 )
 registerRoute(
@@ -119,7 +119,7 @@ registerRoute(
     plugins: [
       new CacheableResponsePlugin({ statuses: [200] }),
       new ExpirationPlugin({
-        maxEntries: 50,
+        maxEntries: 200,
         maxAgeSeconds: 7 * 24 * 60 * 60,
         purgeOnQuotaError: true,
       }),

@@ -116,8 +116,6 @@ function PlayerBar() {
           aria-label="Volume"
         />
       </label>
-
-      {/* Сердечко прямо в проигрывателе (если песня из альбома) */}
       {current.albumId != null && (
         <button
           type="button"

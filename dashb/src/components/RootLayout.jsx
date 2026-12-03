@@ -8,6 +8,7 @@ import { OFFLINE_ERROR_EVENT } from "../services/queryClient.js";
 import PlayerBar from "./PlayerBar.jsx";
 import { PlayerProvider } from "../context/PlayerProvider.jsx";
 import { useFavorites, useSyncFavoritesWithUser } from "../hooks/useFavorites.js";
+import PreviewAuthModal from "./PreviewAuthModal.jsx";
 
 function RootLayout() {
   return (
@@ -44,13 +45,13 @@ function AppShell() {
           <CachedDataNotice />
           <main>
             <Suspense fallback={<p>Loading page...</p>}>
-              {/* Те же имена, что и раньше: SongRow и Dashboard работают без изменений */}
               <Outlet context={{ likedSongs, addToLikedSongs, removeFromLikedSongs }} />
             </Suspense>
           </main>
         </div>
       </div>
       <PlayerBar />
+      <PreviewAuthModal/>
       <UpdatePrompt />
     </>
   );

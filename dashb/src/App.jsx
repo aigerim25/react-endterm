@@ -15,6 +15,10 @@ const About = lazy(() => import("./pages/About.jsx"));
 const Signup = lazy(() => import("./pages/Signup.jsx"));
 const Profile = lazy(() => import("./pages/Profile.jsx"));
 const Liked = lazy(() => import("./pages/Liked.jsx"));
+const Tracks = lazy(() => import("./pages/Tracks.jsx"));
+const TrackDetails = lazy(() => import("./pages/TrackDetails.jsx"));
+const Playlists = lazy(() => import("./pages/Playlists.jsx"));
+const PlaylistDetails = lazy(() => import("./pages/PlaylistDetails.jsx"));
 
 function App() {
   return (
@@ -23,8 +27,13 @@ function App() {
         <Route index element={<Home />} />
         <Route path="albums" element={<Albums />} />
         <Route path="albums/:id" element={<AlbumPage />} />
+        <Route path="tracks" element={<Tracks />} />
+        <Route path="tracks/:id" element={<TrackDetails />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="about" element={<About />} />
+        <Route path="offline" element={<Offline />} />
+        <Route path="playlists" element={<Playlists />}/>
+        <Route path="playlists/:id" element={<PlaylistDetails />}/>
 
         <Route element={<GuestRoute />}>
           <Route path="login" element={<Login />} />
@@ -33,7 +42,7 @@ function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="profile" element={<Profile />} />
-          <Route path="liked" element={<Liked/>}/>
+          <Route path="liked" element={<Liked />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
